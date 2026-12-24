@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy-950: #061224;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #122c50;
+  --color-navy-700: #1b3b67;
+  --color-navy-600: #275085;
+  --color-navy-100: #e2eaf4;
+  --color-navy-50: #f1f5fa;
+
+  --color-aqua-700: #0e7490;
+  --color-aqua-600: #0891b2;
+  --color-aqua-500: #06b6d4;
+  --color-aqua-400: #22d3ee;
+  --color-aqua-300: #67e8f9;
+  --color-aqua-100: #cffafe;
+  --color-aqua-50: #ecfeff;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg-canvas: #f3f6fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2f7;
+  --border-color: #d8e1ec;
+  --text-primary: #0b1f3a;
+  --text-secondary: #48607d;
+  --text-muted: #6c819b;
+  --sidebar-bg: #0b1f3a;
+  --sidebar-border: #163158;
+  --sidebar-text: #d7e3f1;
+  --sidebar-muted: #8ea4c1;
+  --accent: #0891b2;
+  --accent-hover: #0e7490;
+  --accent-soft: #ecfeff;
+}
+
+.dark {
+  --bg-canvas: #071222;
+  --bg-surface: #0e1e36;
+  --bg-subtle: #142845;
+  --border-color: #1f395e;
+  --text-primary: #f1f6fb;
+  --text-secondary: #b1c4dc;
+  --text-muted: #7c95b6;
+  --sidebar-bg: #050d1a;
+  --sidebar-border: #152b4a;
+  --sidebar-text: #dbe6f3;
+  --sidebar-muted: #7b93b3;
+  --accent: #22d3ee;
+  --accent-hover: #06b6d4;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0b1f3a !important;
+  }
+  .print-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
